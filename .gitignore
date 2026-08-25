@@ -1,0 +1,8 @@
+# Temporary & editor files
+*~
+*.swp
+*.swo
+.DS_Store
+.directory
+.vscode/
+.idea/
