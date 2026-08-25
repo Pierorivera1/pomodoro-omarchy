@@ -4,6 +4,20 @@ A native, theme-adaptive Pomodoro timer widget and background service built spec
 
 ---
 
+## 📸 Screenshots
+
+<p align="center">
+  <img src="assets/desktop-overview.png" alt="Desktop Overview" width="850">
+</p>
+
+<p align="center">
+  <img src="assets/pomodoro-panel.png" alt="Pomodoro Panel" width="400">
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="assets/pomodoro-settings.png" alt="Settings Dialog" width="400">
+</p>
+
+---
+
 ## ✨ Features
 
 - **🎯 Interactive Circular Dial**: Smooth circular canvas progress ring with dynamic phase coloring.
@@ -16,6 +30,7 @@ A native, theme-adaptive Pomodoro timer widget and background service built spec
   - Left click to toggle the popup control panel.
   - Right click to quickly play/pause the timer directly from the bar.
 - **⚙️ Configurable**: Easily configure focus and break durations directly via the settings dialog or Omarchy config.
+- **⌨️ Keyboard Shortcuts**: Built-in shortcuts when panel is focused (`Space` to toggle, `R` to reset, `S` to skip, `1/2/3` for phases, `G` for settings).
 
 ---
 
@@ -59,6 +74,7 @@ You can customize the default timings and settings in `~/.config/omarchy/shell.j
 ## 📂 Project Structure
 
 ```
+├── assets/            # Screenshots and reference images
 ├── manifest.json      # Omarchy plugin metadata & schema configuration
 ├── BarWidget.qml      # Status bar widget UI and hover behavior
 ├── Panel.qml          # Full popout panel with circular dial & controls
