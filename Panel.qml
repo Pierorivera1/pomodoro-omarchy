@@ -52,18 +52,27 @@ Panel {
     settingsOpen = false;
   }
 
+  function setCenterHoverRevealSuppressed(value) {
+    if (root.bar && typeof root.bar.setCenterHoverRevealSuppressed === "function")
+      root.bar.setCenterHoverRevealSuppressed(value);
+    else if (root.bar && "centerHoverRevealSuppressed" in root.bar) {
+      try {
+        root.bar.centerHoverRevealSuppressed = value;
+      } catch (e) {}
+    }
+  }
+
   function open() {
     settingsOpen = false;
     root.controller.show();
     Qt.callLater(function() {
-      if (root.opened && root.bar && "centerHoverRevealSuppressed" in root.bar)
-        root.bar.centerHoverRevealSuppressed = true;
+      if (root.opened)
+        setCenterHoverRevealSuppressed(true);
     });
   }
 
   function close() {
-    if (root.bar && "centerHoverRevealSuppressed" in root.bar)
-      root.bar.centerHoverRevealSuppressed = false;
+    setCenterHoverRevealSuppressed(false);
     settingsOpen = false;
     root.controller.hide();
   }
@@ -154,7 +163,7 @@ Panel {
                 text: root.service ? root.service.currentSubtitle : "Make this block count"
                 color: root.contentForeground
                 font.family: Style.font.family
-                font.pixelSize: Style.font.bodyLarge
+                font.pixelSize: Style.font.title
                 font.bold: true
               }
             }
@@ -467,7 +476,7 @@ Panel {
               text: "POMODORO SETTINGS"
               color: root.contentForeground
               font.family: Style.font.family
-              font.pixelSize: Style.font.bodyLarge
+              font.pixelSize: Style.font.title
               font.bold: true
             }
           }

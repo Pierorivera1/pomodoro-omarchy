@@ -298,7 +298,8 @@ Item {
     };
     saveConfigProc.command = [
       "bash", "-c",
-      "mkdir -p \"$HOME/.config/omarchy/pomodoro\" && cat << 'EOF' > \"$HOME/.config/omarchy/pomodoro/config.json\"\n" + JSON.stringify(cfg, null, 2) + "\nEOF"
+      "mkdir -p \"$HOME/.config/omarchy/pomodoro\" && printf '%s\\n' \"$1\" > \"$HOME/.config/omarchy/pomodoro/config.json\"",
+      "pomodoro", JSON.stringify(cfg, null, 2)
     ];
     if (!saveConfigProc.running) saveConfigProc.running = true;
   }
@@ -306,7 +307,8 @@ Item {
   function saveHistoryToDisk() {
     saveHistoryProc.command = [
       "bash", "-c",
-      "mkdir -p \"$HOME/.config/omarchy/pomodoro\" && cat << 'EOF' > \"$HOME/.config/omarchy/pomodoro/history.json\"\n" + JSON.stringify(root.history, null, 2) + "\nEOF"
+      "mkdir -p \"$HOME/.config/omarchy/pomodoro\" && printf '%s\\n' \"$1\" > \"$HOME/.config/omarchy/pomodoro/history.json\"",
+      "pomodoro", JSON.stringify(root.history, null, 2)
     ];
     if (!saveHistoryProc.running) saveHistoryProc.running = true;
   }
@@ -390,8 +392,32 @@ Item {
         cycle: root.currentCycle,
         sessionsToday: root.sessionsToday,
         focusedMinutesToday: root.focusedMinutesToday,
-        task: root.currentTask
+        task: root.currentTask,
+        currentPhase: root.currentPhase,
+        totalDurationSeconds: root.totalDurationSeconds,
+        focusDuration: root.focusDuration,
+        shortBreakDuration: root.shortBreakDuration,
+        longBreakDuration: root.longBreakDuration,
+        longBreakInterval: root.longBreakInterval,
+        soundEnabled: root.soundEnabled,
+        autoStartBreaks: root.autoStartBreaks
       });
+    }
+
+    function setTask(task: string): string {
+      root.setTask(task);
+      return "ok";
+    }
+
+    function settings(json: string): string {
+      try {
+        var cfg = JSON.parse(json);
+        root.applySettings(cfg.focusDuration, cfg.shortBreakDuration, cfg.longBreakDuration,
+                           cfg.longBreakInterval, cfg.soundEnabled, cfg.autoStartBreaks);
+        return "ok";
+      } catch (e) {
+        return "invalid settings";
+      }
     }
 
     function toggle(): string {

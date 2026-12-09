@@ -32,6 +32,12 @@ A native, theme-adaptive Pomodoro timer widget and background service built spec
 - **⚙️ Configurable**: Easily configure focus and break durations directly via the settings dialog or Omarchy config.
 - **⌨️ Keyboard Shortcuts**: Built-in shortcuts when panel is focused (`Space` to toggle, `R` to reset, `S` to skip, `1/2/3` for phases, `G` for settings).
 
+The widget polls the timer service every second while a running countdown is
+visible, every five seconds while it is hidden, and every 30 seconds while
+stopped or paused. Revealing the countdown, opening the panel, or finishing a
+control command requests fresh status immediately. The background service keeps
+counting and sends completion notifications independently of these UI polls.
+
 ---
 
 ## 🚀 Installation on Omarchy
@@ -58,7 +64,7 @@ omarchy plugin update pierooo.pomodoro
 
 ## 🛠️ Configuration
 
-You can customize the default timings and settings in `~/.config/omarchy/shell.json` under your plugin settings or through the UI settings modal:
+You can customize timings and settings through the widget settings. They are stored in `~/.config/omarchy/pomodoro/config.json`:
 
 | Setting | Default | Description |
 | :--- | :---: | :--- |
@@ -79,6 +85,7 @@ You can customize the default timings and settings in `~/.config/omarchy/shell.j
 ├── BarWidget.qml      # Status bar widget UI and hover behavior
 ├── Panel.qml          # Full popout panel with circular dial & controls
 ├── Service.qml        # Headless background timer service & stats persistence
+├── ServiceBridge.qml  # Widget connection to the service over IPC
 ├── Model.js           # Shared state helpers, phase definitions, and formats
 └── README.md          # Documentation and installation instructions
 ```
