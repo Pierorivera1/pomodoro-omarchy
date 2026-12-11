@@ -6,3 +6,6 @@
 .directory
 .vscode/
 .idea/
+
+# Local backups
+*.bak.*
