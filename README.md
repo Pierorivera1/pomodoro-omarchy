@@ -26,14 +26,15 @@ A native, theme-adaptive Pomodoro timer widget and background service built spec
 - **🎨 Theme-Adaptive Design**: Adapts dynamically to your active Omarchy theme colors, fonts, and typography.
 - **🔔 Desktop Alerts & Chimes**: Built-in desktop notifications and audio alerts on phase completion.
 - **📍 Omarchy Status Bar Widget**:
-  - Always visible in the center section of the bar.
+  - Discreet peek/hover reveal in the center section of the bar.
   - Left click to toggle the popup control panel.
   - Right click to quickly play/pause the timer directly from the bar.
 - **⚙️ Configurable**: Easily configure focus and break durations directly via the settings dialog or Omarchy config.
 - **⌨️ Keyboard Shortcuts**: Built-in shortcuts when panel is focused (`Space` to toggle, `R` to reset, `S` to skip, `1/2/3` for phases, `G` for settings).
 
-The widget polls the timer service every second while the timer is running and
-every 30 seconds while stopped or paused. Opening the panel or finishing a
+The widget polls the timer service every second while a running countdown is
+visible, every five seconds while it is hidden, and every 30 seconds while
+stopped or paused. Revealing the countdown, opening the panel, or finishing a
 control command requests fresh status immediately. The background service keeps
 counting and sends completion notifications independently of these UI polls.
 
@@ -81,7 +82,7 @@ You can customize timings and settings through the widget settings. They are sto
 ```
 ├── assets/            # Screenshots and reference images
 ├── manifest.json      # Omarchy plugin metadata & schema configuration
-├── BarWidget.qml      # Status bar widget UI
+├── BarWidget.qml      # Status bar widget UI and hover behavior
 ├── Panel.qml          # Full popout panel with circular dial & controls
 ├── Service.qml        # Headless background timer service & stats persistence
 ├── ServiceBridge.qml  # Widget connection to the service over IPC
